@@ -1,0 +1,11 @@
+{
+  "status": "no_dataset",
+  "message": "No dataset has been processed yet. Place a CSV or Excel file in data/raw/ and run `python main.py`, or click Upload Sales CSV in the dashboard.",
+  "source": null,
+  "col_map": {},
+  "kpis": {},
+  "insights": [],
+  "skipped": [],
+  "aggregations": {},
+  "rows": []
+}

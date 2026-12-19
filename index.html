@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Performance &amp; Revenue Analytics Dashboard</title>
+  <link rel="stylesheet" href="dashboard/web/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="dashboard/web/script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-badge">SA</div>
+        <div class="brand-text">
+          <strong>Sales Analytics</strong>
+          <span>Revenue Dashboard</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button type="button" class="nav-item active" data-section="overview">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Home / Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-section="revenue">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Revenue</span>
+        </button>
+        <button type="button" class="nav-item" data-section="orders">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span>Orders</span>
+        </button>
+        <button type="button" class="nav-item" data-section="trends">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <span>Trends</span>
+        </button>
+        <button type="button" class="nav-item" data-section="products">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Products &amp; Categories</span>
+        </button>
+        <button type="button" class="nav-item" data-section="regions">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/></svg>
+          <span>Regions</span>
+        </button>
+        <button type="button" class="nav-item" data-section="insights">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V18h6v-1.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+          <span>Insights</span>
+        </button>
+        <button type="button" class="nav-item" data-section="settings">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="sidebar-status-dot" id="status-dot"></span>
+        <span id="sidebar-data-status">No dataset loaded</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <!-- Persistent Top Header & Filters -->
+      <header class="top-header">
+        <div class="header-top-row">
+          <div class="header-title">
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+            <div>
+              <h1>Sales Performance &amp; Revenue Analytics Dashboard</h1>
+              <p id="dataset-subtitle">No dataset loaded</p>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <label class="btn btn-primary" for="csv-upload">Upload Sales CSV</label>
+            <input id="csv-upload" type="file" accept=".csv" hidden />
+          </div>
+        </div>
+
+        <div class="filter-bar" aria-label="Global Dashboard Filters">
+          <div class="slicer-group">
+            <label for="filter-year">Year</label>
+            <select id="filter-year">
+              <option value="ALL">All Years</option>
+            </select>
+          </div>
+
+          <div class="slicer-group">
+            <label for="filter-category">Category</label>
+            <select id="filter-category">
+              <option value="ALL">All Categories</option>
+            </select>
+          </div>
+
+          <div class="slicer-group">
+            <label for="filter-region">Region</label>
+            <select id="filter-region">
+              <option value="ALL">All Regions</option>
+            </select>
+          </div>
+
+          <div class="slicer-actions">
+            <button type="button" id="reset-filters" class="btn btn-secondary">Reset Filters</button>
+            <span class="filter-summary" id="filter-summary">No dataset loaded</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 1: Home / Overview -->
+      <section class="page-section active" id="section-overview">
+        <div class="kpi-grid" aria-label="Key Performance Indicators">
+          <article class="kpi-card">
+            <div class="kpi-label">Total Revenue</div>
+            <div class="kpi-value" id="kpi-revenue">—</div>
+            <div class="kpi-sub">Filtered sales revenue</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Total Orders</div>
+            <div class="kpi-value" id="kpi-orders">—</div>
+            <div class="kpi-sub">Unique orders / records</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Average Order Value</div>
+            <div class="kpi-value" id="kpi-aov">—</div>
+            <div class="kpi-sub">Revenue per order</div>
+          </article>
+          <article class="kpi-card profit-card">
+            <div class="kpi-label">Total Profit</div>
+            <div class="kpi-value" id="kpi-profit">—</div>
+            <div class="kpi-sub">Net profit (if available)</div>
+          </article>
+          <article class="kpi-card profit-card">
+            <div class="kpi-label">Profit Margin</div>
+            <div class="kpi-value" id="kpi-margin">—</div>
+            <div class="kpi-sub">Profit / Revenue</div>
+          </article>
+        </div>
+
+        <div class="chart-grid-2col">
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Revenue &amp; Profit Summary Trend</h2>
+              <span class="chart-note" id="note-overview-trend">Monthly</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-overview-trend"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-overview-trend"></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Revenue by Category (Summary)</h2>
+              <span class="chart-note">Bar chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-overview-category"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-overview-category"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Revenue -->
+      <section class="page-section" id="section-revenue" hidden>
+        <div class="chart-grid-2col">
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Revenue Breakdown by Category</h2>
+              <span class="chart-note">Bar chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-rev-category"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-rev-category"></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Revenue Breakdown by Region / State</h2>
+              <span class="chart-note">Bar chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-rev-region"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-rev-region"></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Monthly Revenue Trajectory</h2>
+              <span class="chart-note" id="note-rev-monthly">Line chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-rev-monthly"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-rev-monthly"></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Segment / Category Revenue Share</h2>
+              <span class="chart-note">Doughnut chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-rev-share"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-rev-share"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Orders -->
+      <section class="page-section" id="section-orders" hidden>
+        <div class="chart-grid-2col">
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Monthly Order Volume Trend</h2>
+              <span class="chart-note" id="note-orders-monthly">Line chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-orders-monthly"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-orders-monthly"></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Orders by Category</h2>
+              <span class="chart-note">Bar chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-orders-category"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-orders-category"></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Orders by Region / State</h2>
+              <span class="chart-note">Bar chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-orders-region"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-orders-region"></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Yearly Order Count</h2>
+              <span class="chart-note">Bar chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-orders-yearly"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-orders-yearly"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Trends -->
+      <section class="page-section" id="section-trends" hidden>
+        <div class="chart-grid-2col">
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Monthly Sales Trend</h2>
+              <span class="chart-note" id="note-trends-monthly">Line chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-trends-monthly"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-trends-monthly"></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Yearly Sales Trend</h2>
+              <span class="chart-note">Annual revenue</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-trends-yearly"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-trends-yearly"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Products & Categories -->
+      <section class="page-section" id="section-products" hidden>
+        <div class="chart-grid-2col">
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Top 10 Products by Revenue</h2>
+              <span class="chart-note">Horizontal bar</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-top-products"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-top-products"></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Category-wise Sales</h2>
+              <span class="chart-note">Bar chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-cat-sales"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-cat-sales"></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2 id="products-share-title">Category Share</h2>
+              <span class="chart-note">Pie / Doughnut</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-cat-share"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-cat-share"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 6: Regions -->
+      <section class="page-section" id="section-regions" hidden>
+        <div class="chart-grid-2col">
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Region / State-wise Sales</h2>
+              <span class="chart-note">Bar chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-region-sales"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-region-sales"></div>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-header">
+              <h2>Regional Revenue Share</h2>
+              <span class="chart-note">Doughnut chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart-region-share"></canvas>
+              <div class="empty-chart-msg" id="empty-chart-region-share"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 7: Insights -->
+      <section class="page-section" id="section-insights" hidden>
+        <article class="panel-card">
+          <div class="panel-header">
+            <h2>Key Business Insights</h2>
+            <span class="chart-note" id="insights-scope">Derived from active dataset &amp; filters</span>
+          </div>
+          <ul class="insights-list" id="insights-list">
+            <li>No dataset loaded. Upload a sales CSV to generate insights.</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- SECTION 8: Settings -->
+      <section class="page-section" id="section-settings" hidden>
+        <div class="settings-grid">
+          <!-- Appearance -->
+          <article class="panel-card settings-card">
+            <div class="panel-header">
+              <h2>Appearance</h2>
+              <span class="chart-note" id="theme-active-label">Light</span>
+            </div>
+            <p class="settings-desc">Choose how the dashboard looks. Saved automatically in your browser.</p>
+
+            <div class="radio-cards" role="radiogroup" aria-label="Theme selection">
+              <button type="button" class="radio-card active" id="theme-opt-light" data-theme-choice="light">
+                <span class="radio-card-title">Light</span>
+                <span class="radio-card-sub">Crisp bright workspace</span>
+              </button>
+              <button type="button" class="radio-card" id="theme-opt-dark" data-theme-choice="dark">
+                <span class="radio-card-title">Dark</span>
+                <span class="radio-card-sub">Low-glare dark workspace</span>
+              </button>
+              <button type="button" class="radio-card" id="theme-opt-system" data-theme-choice="system">
+                <span class="radio-card-title">System</span>
+                <span class="radio-card-sub">Match OS preference</span>
+              </button>
+            </div>
+
+            <div class="theme-preview" id="theme-preview">
+              <div class="preview-sidebar"></div>
+              <div class="preview-body">
+                <div class="preview-bar"></div>
+                <div class="preview-cards">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Data -->
+          <article class="panel-card settings-card">
+            <div class="panel-header">
+              <h2>Data</h2>
+              <span class="chart-note" id="diag-status">Idle</span>
+            </div>
+            <p class="settings-desc">Inspect the active dataset schema, upload a new CSV, or clear loaded data.</p>
+
+            <dl class="diag-list">
+              <div><dt>Dataset</dt><dd id="diag-source">No dataset loaded</dd></div>
+              <div><dt>Records</dt><dd id="diag-rows">0</dd></div>
+            </dl>
+
+            <div class="settings-subhead">Detected Columns</div>
+            <div class="column-tags" id="diag-columns">
+              <span class="tag tag-muted">None</span>
+            </div>
+
+            <div class="settings-actions">
+              <button type="button" id="settings-upload-btn" class="btn btn-primary">Upload New CSV</button>
+              <button type="button" id="settings-clear-btn" class="btn btn-secondary">Clear Data</button>
+            </div>
+          </article>
+
+          <!-- Display Preferences -->
+          <article class="panel-card settings-card">
+            <div class="panel-header">
+              <h2>Display Preferences</h2>
+              <span class="chart-note">Applied instantly</span>
+            </div>
+            <p class="settings-desc">Customize currency formatting, number abbreviation, and default trend charts.</p>
+
+            <div class="pref-form">
+              <div class="pref-row">
+                <label for="pref-currency">Currency Symbol</label>
+                <select id="pref-currency">
+                  <option value="$">$ (USD)</option>
+                  <option value="₹">₹ (INR)</option>
+                  <option value="€">€ (EUR)</option>
+                </select>
+              </div>
+
+              <div class="pref-row">
+                <label for="pref-number-format">Number Format</label>
+                <select id="pref-number-format">
+                  <option value="full">Full (1,234,567.89)</option>
+                  <option value="compact">Compact (1.23M)</option>
+                </select>
+              </div>
+
+              <div class="pref-row">
+                <label for="pref-trend-type">Default Trend Chart Type</label>
+                <select id="pref-trend-type">
+                  <option value="line">Line Chart</option>
+                  <option value="bar">Bar Chart</option>
+                </select>
+              </div>
+            </div>
+          </article>
+
+          <!-- Filters & About -->
+          <div class="settings-stack">
+            <article class="panel-card settings-card">
+              <div class="panel-header">
+                <h2>Filters</h2>
+                <span class="chart-note" id="settings-filter-state">All records</span>
+              </div>
+              <p class="settings-desc">Clear all active Year, Category, and Region slicer selections across every view.</p>
+              <div class="settings-actions">
+                <button type="button" id="settings-reset-filters" class="btn btn-secondary">Reset all filters</button>
+              </div>
+            </article>
+
+            <article class="panel-card settings-card">
+              <div class="panel-header">
+                <h2>About</h2>
+                <span class="chart-note">v1.0.0</span>
+              </div>
+              <dl class="diag-list">
+                <div><dt>Project</dt><dd>Sales Performance &amp; Revenue Analytics Dashboard</dd></div>
+                <div><dt>Version</dt><dd>1.0.0</dd></div>
+                <div><dt>Tools Used</dt><dd>Python, Chart.js, Power BI</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
