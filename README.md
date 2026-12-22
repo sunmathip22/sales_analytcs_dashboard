@@ -1,7 +1,10 @@
 # Sales Performance & Revenue Analytics Dashboard
 
 ## Project Overview
-An end-to-end Python data analytics and Power BI preparation project that transforms raw sales data into cleaned datasets, KPI summaries, publication-ready visualizations, Power BI-ready aggregated tables, and an executive Word report.
+**Trionix Tech Mini Project** — An end-to-end Python data analytics and interactive web dashboard project (*Sales Performance & Revenue Analytics Dashboard*) analyzing Superstore sales data (2014–2017, 9,994 order lines). It transforms raw sales data into cleaned datasets, KPI summaries, visualizations, Power BI-ready aggregated tables, an interactive Chart.js dashboard (`index.html`), and a final executive Word report.
+
+## Final Project Report
+- **Word Report**: [`report/Sales_Analytics_Report_Final-v2.docx`](report/Sales_Analytics_Report_Final-v2.docx)
 
 ## Dataset Source
 Place any raw sales dataset (`.csv`, `.xlsx`, or `.xls`) inside `data/raw/`. The pipeline automatically detects available columns (without assuming a fixed schema) and gracefully skips any analysis whose required columns are absent.
@@ -25,7 +28,7 @@ sales-performance-revenue-analytics-dashboard/
 │   └── pipeline.py           # Modular, reusable analytics pipeline
 ├── visuals/                  # Saved PNG charts
 ├── dashboard/                # Power BI CSV exports + dashboard_plan.md
-├── report/                   # Generated Sales_Analytics_Report.docx
+├── report/                   # Final Mini Project Report (Sales_Analytics_Report_Final-v2.docx)
 ├── main.py                   # CLI entry point
 ├── requirements.txt
 └── README.md
